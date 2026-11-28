@@ -42,36 +42,111 @@
     </div></section>
     <section class="container notebook" id="notebook"><div class="section-heading"><h2>Lab reports</h2></div>
       
+
 <!-- Lab 01 — Spectrum Monitoring -->
-      <article class="lab-card" style="margin-bottom:18px;">
-        <div class="lab-number">
-          01<span>EXPERIMENT</span>
-        </div>
-      
-        <div class="lab-card-copy">
-          <span class="badge">REPORT</span>
-          <h3>Spectrum Monitoring</h3>
-          <p>SDR Lab 01 — Spectrum Monitoring</p>
-        </div>
-      
-        <div class="report-download">
-          <a
-            class="button outline"
-            href="lab01-report.pdf"
-            download="lab01-report.pdf"
-          >
-            Download PDF ↓
-          </a>
-        </div>
-      </article>
+<article class="lab-card" style="margin-bottom:18px;">
+  <div class="lab-number">
+    01<span>EXPERIMENT</span>
+  </div>
 
-      <article class="lab-card"><div class="lab-number">02<span>EXPERIMENT</span></div><div class="lab-card-copy"><span class="badge" id="report-badge">PRE-LAB</span><h3>Noise Figure &amp; RF Parameters</h3><p>Noise, distortion, and receiver performance.</p></div><div class="report-download"><a class="button outline" href="lab02/prelab.html" id="pdf-view" role="link" aria-disabled="true" aria-describedby="pdf-status" target="_blank" rel="noopener noreferrer">View report <span aria-hidden="true">↗</span></a><a class="download-link" id="pdf-download" download="lab02-prelab.pdf" hidden>Download PDF ↓</a><p class="pdf-status" id="pdf-status" role="status">Coming soon.</p></div></article><noscript><p class="muted"><a href="lab02/prelab.pdf">Open PDF report</a></p></noscript>
-    </section>
+  <div class="lab-card-copy">
+    <span class="badge">REPORT</span>
+    <h3>Spectrum Monitoring</h3>
+    <p>SDR Lab 01 — Spectrum Monitoring</p>
+  </div>
 
-  </main>
-  <footer class="container site-footer"><span>SDR / LAB <span class="footer-divider">—</span> Experiment reports</span><a href="https://github.com/hodast79/sdr-lab-reports">GitHub ↗</a></footer>
+  <div class="report-download">
+    <a
+      class="button outline"
+      href="lab01-report.pdf"
+      download="lab01-report.pdf"
+    >
+      Download PDF ↓
+    </a>
+  </div>
+</article>
+
+
+<!-- Lab 02 — Noise Figure & RF Parameters -->
+<article class="lab-card">
+  <div class="lab-number">
+    02<span>EXPERIMENT</span>
+  </div>
+
+  <div class="lab-card-copy">
+    <span class="badge" id="report-badge">PRE-LAB</span>
+    <h3>Noise Figure &amp; RF Parameters</h3>
+    <p>Noise, distortion, and receiver performance.</p>
+  </div>
+
+  <div class="report-download">
+    <a class="button outline"
+       href="lab02/prelab.html"
+       id="pdf-view"
+       role="link"
+       aria-disabled="true"
+       aria-describedby="pdf-status"
+       target="_blank"
+       rel="noopener noreferrer">
+      View report <span aria-hidden="true">↗</span>
+    </a>
+
+    <a class="download-link"
+       id="pdf-download"
+       download="lab02-prelab.pdf"
+       hidden>
+      Download PDF ↓
+    </a>
+
+    <p class="pdf-status"
+       id="pdf-status"
+       role="status">Coming soon.</p>
+  </div>
+</article>
+
+<noscript>
+  <p class="muted">
+    <a href="lab02/prelab.pdf">Open PDF report</a>
+  </p>
+</noscript>
+
+
+<!-- Lab 03 — FM Radio, Stereo and RDS — Part 1 -->
+<article class="lab-card" style="margin-top:18px;">
+
+  <div class="lab-number">
+    03<span>EXPERIMENT</span>
+  </div>
+
+  <div class="lab-card-copy">
+    <span class="badge">PRE-LAB · PART 1</span>
+    <h3>FM Radio, Stereo &amp; RDS</h3>
+    <p>Coherent and non-coherent FM demodulation.</p>
+  </div>
+
+  <div class="report-download">
+    <a class="button outline"
+       href="lab03/prelab-part1.html"
+       target="_blank"
+       rel="noopener noreferrer">
+      View report <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+</article>
+
+</section>
+
+</main>
+
+<footer class="container site-footer">
+  <span>SDR / LAB <span class="footer-divider">—</span> Experiment reports</span>
+  <a href="https://github.com/hodast79/sdr-lab-reports">GitHub ↗</a>
+</footer>
+
 <script>
 'use strict';
+
 
 // The report stays in a PDF. Enable its links only when a real PDF is present.
 async function discoverReport() {
