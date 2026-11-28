@@ -1,0 +1,2852 @@
+
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+
+<head>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+<title>پیش‌گزارش آزمایش ۳ – بخش اول</title>
+
+<meta name="description"
+      content="پیش‌گزارش آزمایش سوم آزمایشگاه رادیو نرم‌افزار، بخش اول: دمدولاسیون همدوس و ناهمدوس FM"/>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ink: #20303a;
+    --muted: #697782;
+    --navy: #20333d;
+    --navy-dark: #192b34;
+    --peach: #dba578;
+    --paper: #fff;
+    --background: #f5f4f0;
+    --border: #dedfdc;
+    --pale: #f7f8f7;
+    --font-fa: 'Vazirmatn','Noto Sans Arabic',Tahoma,sans-serif;
+    --font-en: Inter,Arial,sans-serif;
+}
+
+*, :before, :after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 22px;
+}
+
+body {
+    margin: 0;
+    direction: rtl;
+    background: var(--background);
+    color: var(--ink);
+    font-family: var(--font-fa);
+    font-size: 15px;
+    line-height: 2.03;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: #2d5972;
+    text-underline-offset: 3px;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--peach);
+    outline-offset: 3px;
+}
+
+bdi, [dir='ltr'], .en {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: var(--font-en);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Header */
+
+.site-bar {
+    background: #fff;
+    border-bottom: 1px solid #e5e7e5;
+}
+
+.site-bar-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    direction: ltr;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 69px;
+    padding: 12px 23px;
+    gap: 18px;
+}
+
+.site-brand {
+    font-family: var(--font-en);
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-brand span {
+    color: var(--peach);
+    margin: 0 6px;
+}
+
+.site-nav {
+    display: flex;
+    direction: rtl;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.site-nav a,
+.site-nav span {
+    border-radius: 5px;
+    text-decoration: none;
+    padding: 8px 13px;
+    white-space: nowrap;
+}
+
+.site-nav a {
+    color: #263e4d;
+    border: 1px solid #dce1e2;
+}
+
+.site-nav a:hover {
+    background: #f5f7f7;
+}
+
+.site-nav .pdf-pending {
+    color: #89949a;
+    background: #f6f6f4;
+    border: 1px solid #e9e9e5;
+}
+
+.site-nav .pdf-link {
+    background: #fbfaf7;
+    color: #263e4d;
+    border-color: #d9dbd8;
+    font-weight: 700;
+}
+
+.site-nav .pdf-link:hover {
+    background: #f1ece7;
+}
+
+/* Hero */
+
+.hero {
+    background: var(--navy);
+    color: #fff;
+    padding: 47px 20px 50px;
+    border-bottom: 4px solid var(--peach);
+}
+
+.hero-inner {
+    max-width: 1040px;
+    margin: auto;
+    text-align: center;
+}
+
+.hero .faculty {
+    font-size: 13.5px;
+    color: #c6d3d8;
+    margin: 0 0 6px;
+    font-weight: 500;
+}
+
+.hero h1 {
+    font-size: clamp(32px,4.3vw,44px);
+    font-weight: 800;
+    line-height: 1.75;
+    margin: 4px 0 13px;
+    color: #fff;
+}
+
+.hero .subtitle {
+    font-size: 15px;
+    color: #c6d3d8;
+    margin: 0 0 20px;
+}
+
+.hero .short-rule {
+    height: 2px;
+    width: 62px;
+    background: var(--peach);
+    margin: 0 auto 24px;
+}
+
+.students {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px 46px;
+    flex-wrap: wrap;
+}
+
+.student {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #eef2f3;
+}
+
+.student bdi {
+    font: 13px var(--font-en);
+    color: #c3cdd1;
+}
+
+/* Report layout */
+
+.report-layout {
+    max-width: 1200px;
+    margin: 30px auto 75px;
+    padding: 0 22px;
+    display: grid;
+    grid-template-columns: 244px minmax(0,1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.toc {
+    position: sticky;
+    top: 19px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 22px 14px 19px;
+    box-shadow: 0 2px 8px #16242b06;
+}
+
+.toc-heading {
+    margin: 0 10px 13px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #253b48;
+}
+
+.toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.toc-mobile {
+    display: none;
+}
+
+.toc li {
+    border-top: 1px solid #eef0ef;
+}
+
+.toc a {
+    display: block;
+    padding: 11px 10px;
+    border-right: 3px solid transparent;
+    text-decoration: none;
+    color: #4b5b65;
+    font-size: 12.3px;
+    line-height: 1.7;
+    transition: background .12s;
+}
+
+.toc a:hover,
+.toc a.active {
+    color: #193544;
+    background: #f7f8f7;
+    border-right-color: var(--peach);
+}
+
+.report-body {
+    min-width: 0;
+}
+
+.report-section {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 29px 39px 31px;
+    margin: 0 0 22px;
+    scroll-margin-top: 22px;
+    box-shadow: 0 1px 8px #172a3406;
+}
+
+.report-section h2 {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.75;
+    margin: 0 0 21px;
+    padding: 0 0 13px;
+    border-bottom: 1px solid #e5e8e8;
+    color: #233744;
+}
+
+.report-section h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 22px;
+    background: var(--peach);
+    margin-left: 12px;
+    vertical-align: -5px;
+    border-radius: 2px;
+}
+
+.report-section h3 {
+    font-size: 17px;
+    line-height: 1.8;
+    font-weight: 750;
+    color: #2b3f4d;
+    margin: 29px 0 10px;
+}
+
+.report-section p {
+    margin: 8px 0 17px;
+    line-height: 2.08;
+    text-align: right;
+    text-align-last: right;
+    overflow-wrap: break-word;
+    word-spacing: normal;
+    letter-spacing: normal;
+}
+
+.report-section p.intro {
+    color: #57636d;
+    font-size: 14px;
+}
+
+.report-section strong {
+    font-weight: 700;
+}
+
+.report-section .subsection {
+    padding: 0 0 18px;
+    margin: 0 0 23px;
+    border-bottom: 1px solid #eff0ef;
+}
+
+.report-section .subsection:last-child {
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.report-section bdi[dir="ltr"],
+.report-section .ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    margin-inline: .13em;
+    font-family: Arial,Helvetica,sans-serif;
+    font-size: .96em;
+    white-space: nowrap;
+}
+
+/* Equations */
+
+.formula {
+    display: block;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: center;
+    overflow-x: auto;
+    padding: 12px 14px;
+    margin: 15px 0 18px;
+    line-height: 1.45;
+    background: #f7f8f7;
+    border: 1px solid #edf0ef;
+    border-right: 3px solid #adbac1;
+    font: 15px 'Cambria Math','STIX Two Math',
+          'Times New Roman',serif;
+}
+
+.formula mjx-container {
+    display: block;
+    margin: 0 auto !important;
+    font-size: inherit !important;
+}
+
+mjx-container {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.formula svg {
+    height: auto;
+    max-width: none;
+}
+
+.inline-math {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    vertical-align: middle;
+    white-space: nowrap;
+    margin: 0 .13em;
+    font-size: .97em;
+}
+
+/* Tables */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 23px 0 25px;
+    scrollbar-color: #c1c9cd transparent;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 13px;
+    line-height: 1.9;
+    table-layout: auto;
+    font-variant-numeric: tabular-nums;
+    border-top: 2px solid #81949f;
+    border-bottom: 1px solid #dce1e1;
+}
+
+.data-table th,
+.data-table td {
+    border-bottom: 1px solid #e6eaea;
+    text-align: right;
+    vertical-align: top;
+    padding: 12px 11px;
+    overflow-wrap: normal;
+}
+
+.data-table thead th {
+    background: #eff3f4;
+    color: #243847;
+    font-weight: 700;
+    border-bottom: 1px solid #d1dadd;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background: #fafbfb;
+}
+
+.data-table :is(th,td)[dir='ltr'] {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: center;
+    white-space: nowrap;
+    font: 13px/2 var(--font-en);
+}
+
+.data-table td .parameter {
+    display: block;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    font-family: var(--font-en);
+    font-size: 12.5px;
+    line-height: 2;
+}
+
+#task2 .data-table {
+    min-width: 460px;
+}
+
+#task3 .data-table {
+    min-width: 600px;
+    table-layout: fixed;
+}
+
+#task3 .design-table th:first-child {
+    width: 25%;
+}
+
+#task3 .design-table th:nth-child(2) {
+    width: 32%;
+}
+
+#task3 .design-table th:nth-child(3) {
+    width: 43%;
+}
+
+#task3 .design-name {
+    font-weight: 700;
+    color: #243a49;
+}
+
+#task4 .data-table {
+    min-width: 645px;
+}
+
+#task4 .data-table th:first-child {
+    width: 8%;
+}
+
+#task4 .data-table th:last-child {
+    width: 14%;
+}
+
+#task5 .data-table {
+    min-width: 550px;
+}
+
+/* Figures and notes */
+
+figure {
+    margin: 26px auto 29px;
+    max-width: 900px;
+    break-inside: avoid;
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid #dee4e4;
+    background: #fff;
+    border-radius: 4px;
+}
+
+figcaption {
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: #63717a;
+    text-align: center;
+    margin: 11px 6px 0;
+}
+
+.aside-note {
+    font-size: 13px !important;
+    color: #4c5963;
+    padding: 11px 15px;
+    border-right: 3px solid var(--peach);
+    background: #fbfaf8;
+    margin: 18px 0 !important;
+}
+
+.references {
+    padding-right: 22px;
+    margin: 0;
+}
+
+.references li {
+    margin-bottom: 12px;
+    line-height: 1.9;
+}
+
+.references .english-reference {
+    direction: ltr;
+    text-align: left;
+    font-family: var(--font-en);
+    font-size: 13px;
+}
+
+/* Footer */
+
+.bottom-bar {
+    max-width: 1200px;
+    margin: 0 auto 26px;
+    padding: 0 22px;
+    color: #66757c;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.bottom-bar a {
+    color: #3a5668;
+    text-decoration: none;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+
+    .report-layout {
+        grid-template-columns: 200px minmax(0,1fr);
+        gap: 15px;
+    }
+
+    .report-section {
+        padding: 25px;
+    }
+
+    .toc a {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 730px) {
+
+    .hero {
+        padding: 34px 16px 36px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero .subtitle {
+        font-size: 13px;
+    }
+
+    .students {
+        gap: 9px 18px;
+    }
+
+    .student {
+        font-size: 12px;
+    }
+
+    .report-layout {
+        display: flex;
+        flex-direction: column;
+        margin: 18px auto 34px;
+        padding: 0 12px;
+    }
+
+    .toc {
+        display: none;
+    }
+
+    .toc-mobile {
+        display: block;
+        width: 100%;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 4px 17px;
+    }
+
+    .toc-mobile summary {
+        cursor: pointer;
+        font-weight: 700;
+        padding: 9px 0;
+        color: var(--navy);
+    }
+
+    .toc-mobile ul {
+        list-style: none;
+        margin: 6px 0 13px;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 5px 11px;
+    }
+
+    .toc-mobile a {
+        font-size: 12px;
+        text-decoration: none;
+        color: #435665;
+        display: block;
+        padding: 5px 0;
+    }
+
+    .report-body {
+        width: 100%;
+    }
+
+    .report-section {
+        padding: 21px 17px;
+        margin-bottom: 14px;
+    }
+
+    .report-section h2 {
+        font-size: 19px;
+    }
+
+    .report-section h3 {
+        font-size: 15.5px;
+    }
+
+    .report-section p {
+        text-align: right;
+        font-size: 14px;
+    }
+
+    .formula {
+        font-size: 13px;
+        padding: 11px 10px;
+        margin: 12px 0 16px;
+        max-width: 100%;
+    }
+
+    .data-table {
+        font-size: 12px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 9px 8px;
+    }
+
+    #task3 .design-table {
+        display: block;
+        min-width: 0;
+        width: 100%;
+        table-layout: auto;
+    }
+
+    #task3 .design-table thead {
+        display: none;
+    }
+
+    #task3 .design-table tbody {
+        display: block;
+    }
+
+    #task3 .design-table tr {
+        display: block;
+        border-bottom: 1px solid #d9e0e1;
+        padding: 14px 8px;
+    }
+
+    #task3 .design-table td {
+        display: block;
+        width: auto !important;
+        border: 0;
+        padding: 4px 0;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    #task3 .design-table .design-name {
+        font-size: 14px;
+        padding-bottom: 8px;
+    }
+
+    #task4 .data-table {
+        min-width: 600px;
+    }
+
+    .bottom-bar {
+        padding: 0 16px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .site-bar-inner {
+        padding: 10px 14px;
+    }
+
+    .site-nav {
+        gap: 3px;
+        font-size: 11px;
+    }
+
+    .site-nav a,
+    .site-nav span {
+        padding: 7px 8px;
+    }
+
+    .site-brand {
+        font-size: 15px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .students {
+        flex-direction: column;
+    }
+
+    .toc-mobile ul {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Print */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 14mm 13mm;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .site-bar,
+    .toc,
+    .toc-mobile,
+    .bottom-bar {
+        display: none;
+    }
+
+    .hero {
+        background: #fff;
+        color: #111;
+        padding: 8mm 0 10mm;
+        border-bottom: 1px solid #777;
+    }
+
+    .hero h1 {
+        color: #111;
+    }
+
+    .hero .faculty,
+    .hero .subtitle,
+    .student,
+    .student bdi {
+        color: #222;
+    }
+
+    .hero .short-rule {
+        background: #555;
+    }
+
+    .report-layout {
+        display: block;
+        margin: 0;
+        padding: 0;
+        max-width: none;
+    }
+
+    .report-section {
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        margin: 0 0 12mm;
+        box-shadow: none;
+        break-before: page;
+    }
+
+    .report-section:first-child {
+        break-before: auto;
+    }
+
+    figure,
+    .formula,
+    table tr {
+        break-inside: avoid;
+    }
+
+    .data-table {
+        min-width: 0 !important;
+    }
+
+}
+
+</style>
+
+<script>
+
+window.MathJax = {
+    tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+    },
+    svg: {
+        fontCache: 'global'
+    }
+};
+
+</script>
+
+<script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+</script>
+
+</head>
+
+
+<body>
+
+
+<header class="site-bar">
+
+    <div class="site-bar-inner">
+
+        <a aria-label="صفحه اصلی SDR LAB"
+           class="site-brand"
+           href="../index.html">
+
+            SDR <span>/</span> LAB
+
+        </a>
+
+        <nav class="site-nav" aria-label="پیوندهای گزارش">
+
+            <a href="../index.html">صفحه اصلی گروه</a>
+
+            <span class="pdf-pending">PDF به‌زودی</span>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<header class="hero">
+
+    <div class="hero-inner">
+
+        <p class="faculty">دانشکده برق</p>
+
+        <h1>پیش‌گزارش آزمایش ۳ – بخش اول</h1>
+
+        <p class="subtitle">
+            دمدولاسیون همدوس و ناهمدوس FM
+        </p>
+
+        <div class="short-rule"></div>
+
+        <div class="students">
+
+            <div class="student">
+                <span>معین عبداللهی سروی</span>
+                <bdi dir="ltr">401100885</bdi>
+            </div>
+
+            <div class="student">
+                <span>ملیکا دستگیری</span>
+                <bdi dir="ltr">401101705</bdi>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<div class="report-layout">
+
+
+    <aside class="toc" aria-label="فهرست مطالب">
+
+        <h2 class="toc-heading">فهرست مطالب</h2>
+
+        <ul>
+            <li><a href="#task1">تکلیف ۱: خلاصه منابع</a></li>
+            <li><a href="#task2">تکلیف ۲: مباحث نظری</a></li>
+            <li><a href="#task3">تکلیف ۳: محاسبات طراحی</a></li>
+            <li><a href="#task4">تکلیف ۴: پیش‌بینی نتایج</a></li>
+            <li><a href="#task5">تکلیف ۵: خطاهای احتمالی</a></li>
+            <li><a href="#references">مراجع</a></li>
+        </ul>
+
+    </aside>
+
+
+    <details class="toc-mobile">
+
+        <summary>فهرست مطالب</summary>
+
+        <ul>
+            <li><a href="#task1">تکلیف ۱: خلاصه منابع</a></li>
+            <li><a href="#task2">تکلیف ۲: مباحث نظری</a></li>
+            <li><a href="#task3">تکلیف ۳: محاسبات طراحی</a></li>
+            <li><a href="#task4">تکلیف ۴: پیش‌بینی نتایج</a></li>
+            <li><a href="#task5">تکلیف ۵: خطاهای احتمالی</a></li>
+            <li><a href="#references">مراجع</a></li>
+        </ul>
+
+    </details>
+
+
+    <article class="report-body">
+
+
+        <!-- Task 1 -->
+
+        <section class="report-section" id="task1">
+
+            <h2>تکلیف ۱: خلاصه منابع</h2>
+
+            <p>
+                <strong>مقاومت FM در برابر نویز.</strong>
+                در مدولاسیون AM، اطلاعات پیام در دامنه سیگنال
+                قرار دارد و به همین دلیل تغییرات دامنه ناشی از
+                نویز نیز در خروجی آشکارساز ظاهر می‌شوند.
+                در مقابل، در مدولاسیون FM دامنه سیگنال ثابت
+                است و اطلاعات پیام در فرکانس لحظه‌ای آن قرار
+                دارد. بنابراین می‌توان پیش از آشکارسازی، تغییرات
+                ناخواسته دامنه را با استفاده از یک محدودکننده
+                حذف کرد، بدون اینکه اطلاعات پیام از بین برود.
+                البته نویزی که باعث تغییر فاز سیگنال می‌شود،
+                همچنان بر خروجی آشکارساز اثر دارد.
+            </p>
+
+            <p>
+                در نسبت‌های حامل به نویز بالا، می‌توان اثر نویز
+                فاز را با یک مدل خطی تقریب زد. برای یک پیام
+                سینوسی با انحراف کامل، نسبت سیگنال به نویز
+                خروجی برابر است با:
+            </p>
+
+            <div class="formula">
+                \[
+                \mathrm{SNR}_o =
+                \frac{3}{2}
+                \left(\frac{\Delta f}{W}\right)^2
+                \frac{B_T}{W}\mathrm{CNR}
+                \]
+            </div>
+
+            <p>
+                که در آن \(W\) پهنای باند پیام،
+                \(\Delta f\) بیشینه انحراف فرکانس و
+                \(B_T\) پهنای باند کانال است. مطابق این رابطه،
+                افزایش انحراف فرکانس می‌تواند SNR خروجی را
+                بهبود دهد. به همین دلیل FM پهن‌باند در شرایط
+                مناسب نسبت به AM عملکرد بهتری در حضور نویز دارد.
+            </p>
+
+            <p>
+                <strong>پهنای باند.</strong>
+                مزیت FM از نظر مقاومت در برابر نویز با افزایش
+                پهنای باند همراه است. طبق قاعده کارسون داریم:
+            </p>
+
+            <div class="formula">
+                \[
+                B_T \approx 2(\Delta f+W)
+                \]
+            </div>
+
+            <p>
+                در واقع با افزایش انحراف فرکانس، کیفیت دریافت
+                را به بهای اشغال پهنای باند بیشتر بهبود می‌دهیم.
+                افزایش پهنای باند کانال همچنین باعث افزایش توان
+                نویز ورودی گیرنده می‌شود.
+            </p>
+
+            <p>
+                <strong>پدیده آستانه.</strong>
+                رابطه SNR خروجی تنها زمانی معتبر است که توان
+                سیگنال نسبت به نویز به‌اندازه کافی بزرگ باشد.
+                با کاهش CNR، بردار حاصل از جمع سیگنال و نویز
+                ممکن است به نزدیکی مبدأ صفحه مختلط برسد.
+                در این حالت تغییرات کوچکی در نویز می‌تواند باعث
+                تغییرات شدید فاز شود. این تغییرات پس از آشکارسازی
+                به‌صورت پالس‌های بزرگ نویز در خروجی ظاهر می‌شوند.
+            </p>
+
+            <p>
+                این پدیده که به آن
+                <bdi dir="ltr">Threshold Effect</bdi>
+                گفته می‌شود، باعث افت سریع کیفیت FM در CNRهای
+                پایین می‌شود. برای آشکارساز متداول FM، آستانه
+                معمولاً در حدود ۱۰ دسی‌بل است. در آشکارساز
+                مبتنی بر PLL، با انتخاب مناسب پهنای حلقه
+                می‌توان در برخی شرایط این آستانه را کاهش داد.
+            </p>
+
+            <p>
+                <strong>Pre-emphasis و De-emphasis.</strong>
+                چگالی طیفی نویز در خروجی تمایزگر FM متناسب
+                با مربع فرکانس است. بنابراین مؤلفه‌های فرکانس
+                بالای صوت بیشتر تحت تأثیر نویز قرار می‌گیرند.
+                برای کاهش این اثر، در فرستنده مؤلفه‌های فرکانس
+                بالا تقویت شده و در گیرنده با استفاده از فیلتر
+                مکمل به سطح اولیه خود بازگردانده می‌شوند.
+                پاسخ فرکانسی فیلتر De-emphasis برابر است با:
+            </p>
+
+            <div class="formula">
+                \[
+                H_{\mathrm{de}}(f)=
+                \frac{1}{1+j2\pi f\tau}
+                \]
+            </div>
+
+            <p>
+                ثابت زمانی این فیلتر باید با ثابت زمانی فیلتر
+                Pre-emphasis فرستنده یکسان باشد.
+                این روش ضمن حفظ پاسخ فرکانسی پیام، نویز
+                مؤلفه‌های فرکانس بالای صوت را کاهش می‌دهد.
+            </p>
+
+        </section>
+
+
+        <!-- Task 2 -->
+
+        <section class="report-section" id="task2">
+
+            <h2>تکلیف ۲: مباحث نظری</h2>
+
+
+            <div class="subsection">
+
+                <h3>۲-۱. رابطه FM و پهنای باند کارسون</h3>
+
+                <p>
+                    سیگنال FM برای پیام \(m(t)\) به‌صورت
+                    زیر تعریف می‌شود:
+                </p>
+
+                <div class="formula">
+                    \[
+                    s(t)=A\cos
+                    \left(
+                    2\pi f_ct+
+                    2\pi\Delta f\int_0^t m(\tau)d\tau
+                    \right)
+                    \]
+                </div>
+
+                <p>
+                    با فرض پیام سینوسی
+                    \(m(t)=\cos(2\pi f_mt)\)،
+                    عبارت فاز به شکل زیر ساده می‌شود:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \begin{aligned}
+                    \phi(t)
+                    &=2\pi\Delta f
+                    \int_0^t\cos(2\pi f_m\tau)d\tau\\
+                    &=\frac{\Delta f}{f_m}
+                    \sin(2\pi f_mt)\\
+                    &=\beta\sin(2\pi f_mt)
+                    \end{aligned}
+                    \]
+                </div>
+
+                <p>
+                    در اینجا \(\beta=\Delta f/f_m\)
+                    شاخص مدولاسیون است. با استفاده از نمایش
+                    مختلط سیگنال داریم:
+                </p>
+
+                <div class="formula">
+                    \[
+                    s(t)=A\,\mathrm{Re}
+                    \left\{
+                    e^{j2\pi f_ct}
+                    e^{j\beta\sin(2\pi f_mt)}
+                    \right\}
+                    \]
+                </div>
+
+                <p>مطابق بسط Jacobi–Anger:</p>
+
+                <div class="formula">
+                    \[
+                    e^{j\beta\sin\theta}
+                    =\sum_{n=-\infty}^{\infty}
+                    J_n(\beta)e^{jn\theta}
+                    \]
+                </div>
+
+                <p>
+                    با جای‌گذاری رابطه فوق در نمایش مختلط
+                    سیگنال FM به رابطه مورد نظر می‌رسیم:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \boxed{
+                    s(t)=A\sum_{n=-\infty}^{\infty}
+                    J_n(\beta)
+                    \cos\left(2\pi(f_c+nf_m)t\right)
+                    }
+                    \]
+                </div>
+
+                <p>
+                    در نتیجه طیف سیگنال FM شامل مؤلفه‌هایی
+                    با فاصله \(f_m\) از یکدیگر است که دامنه
+                    آن‌ها توسط توابع بسل تعیین می‌شود.
+                </p>
+
+                <p>
+                    برای محاسبه پهنای باند از قاعده کارسون
+                    استفاده می‌کنیم:
+                </p>
+
+                <div class="formula">
+                    \[
+                    B_T\approx2(\Delta f+f_{\max})
+                    \]
+                </div>
+
+                <div class="table-wrap">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>نوع سیگنال</th>
+                                <th dir="ltr">Δf (kHz)</th>
+                                <th dir="ltr">f_max (kHz)</th>
+                                <th dir="ltr">B_T (kHz)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>مونو</td>
+                                <td dir="ltr">75</td>
+                                <td dir="ltr">15</td>
+                                <td dir="ltr">180</td>
+                            </tr>
+                            <tr>
+                                <td>استریو بدون RDS</td>
+                                <td dir="ltr">75</td>
+                                <td dir="ltr">53</td>
+                                <td dir="ltr">256</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    مقدار ۱۸۰ کیلوهرتز به فاصله متداول
+                    ۲۰۰ کیلوهرتزی کانال‌های پخش FM نزدیک‌تر
+                    است. البته فاصله کانال‌ها در همه کشورها
+                    یکسان نیست. همچنین قاعده کارسون تقریبی
+                    از پهنای باند اشغالی است و نباید آن را
+                    دقیقاً معادل فاصله کانال‌های تخصیص‌یافته
+                    در نظر گرفت.
+                </p>
+
+            </div>
+
+
+            <div class="subsection">
+
+                <h3>۲-۲. صفر شدن مؤلفه حامل</h3>
+
+                <p>
+                    دامنه مؤلفه حامل در طیف FM برابر
+                    \(AJ_0(\beta)\) است. بنابراین برای
+                    صفر شدن حامل باید داشته باشیم:
+                </p>
+
+                <div class="formula">
+                    \[
+                    J_0(\beta)=0
+                    \]
+                </div>
+
+                <p>
+                    دو ریشه مثبت اول تابع بسل مرتبه صفر
+                    عبارت‌اند از:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \beta_1=2.4048256,\qquad
+                    \beta_2=5.5200781
+                    \]
+                </div>
+
+                <p>
+                    با توجه به اینکه فرکانس پیام برابر
+                    ۱ کیلوهرتز است، انحراف فرکانس متناظر
+                    با این دو ریشه به دست می‌آید:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \begin{aligned}
+                    \Delta f_1&=\beta_1f_m
+                    =2404.83\,\mathrm{Hz}\\
+                    \Delta f_2&=\beta_2f_m
+                    =5520.08\,\mathrm{Hz}
+                    \end{aligned}
+                    \]
+                </div>
+
+                <p>
+                    برای کالیبره کردن انحراف فرکانس فرستنده،
+                    یک پیام سینوسی با فرکانس مشخص ۱ کیلوهرتز
+                    به مدولاتور اعمال می‌کنیم. سپس دامنه پیام
+                    یا تنظیم انحراف فرکانس را به‌تدریج افزایش
+                    می‌دهیم و مؤلفه حامل را در نمایشگر طیف
+                    بررسی می‌کنیم. اولین کمینه حامل متناظر
+                    با انحراف ۲۴۰۴٫۸۳ هرتز و کمینه بعدی
+                    متناظر با ۵۵۲۰٫۰۸ هرتز است.
+                </p>
+
+                <p>
+                    به این ترتیب بدون نیاز به اندازه‌گیری
+                    مستقیم فرکانس لحظه‌ای، می‌توان تنظیمات
+                    انحراف فرکانس مدولاتور را کالیبره کرد.
+                    استفاده از هر دو نقطه امکان بررسی خطی
+                    بودن این تنظیمات را نیز فراهم می‌کند.
+                </p>
+
+            </div>
+
+
+            <div class="subsection">
+
+                <h3>۲-۳. تمایزگر گسسته</h3>
+
+                <p>
+                    سیگنال مختلط FM و رابطه انباشت فاز
+                    در حوزه گسسته به‌صورت زیر هستند:
+                </p>
+
+                <div class="formula">
+                    \[
+                    x[n]=Ae^{j\phi[n]},\qquad
+                    \phi[n]-\phi[n-1]=k_fm[n]
+                    \]
+                </div>
+
+                <div class="formula">
+                    \[
+                    k_f=\frac{2\pi\Delta f}{f_s}
+                    \]
+                </div>
+
+                <p>
+                    با ضرب هر نمونه در مزدوج مختلط نمونه
+                    قبلی داریم:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \begin{aligned}
+                    x[n]x^*[n-1]
+                    &=A^2e^{j(\phi[n]-\phi[n-1])}\\
+                    &=A^2e^{jk_fm[n]}
+                    \end{aligned}
+                    \]
+                </div>
+
+                <p>
+                    از آنجا که تابع آرگومان، زاویه را در
+                    بازه اصلی به طول \(2\pi\) برمی‌گرداند،
+                    رابطه زیر به شرط
+                    \(|k_fm[n]|\lt\pi\)
+                    برقرار است:
+                </p>
+
+                <div class="formula">
+                    \[
+                    y[n]=\arg(x[n]x^*[n-1])
+                    =k_fm[n]
+                    \]
+                </div>
+
+                <p>
+                    با اعمال بهره مناسب، پیام اولیه بازیابی
+                    می‌شود:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \boxed{
+                    \hat m[n]=
+                    \frac{f_s}{2\pi\Delta f}y[n]=m[n]
+                    }
+                    \]
+                </div>
+
+                <p>
+                    برای پیام نرمال‌شده با
+                    \(|m[n]|\leq1\)،
+                    شرط عدم پیچش فاز به شکل زیر است:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \frac{2\pi\Delta f}{f_s}\lt\pi
+                    \quad\Longrightarrow\quad
+                    \Delta f\lt\frac{f_s}{2}
+                    \]
+                </div>
+
+                <p>
+                    در نرخ نمونه‌برداری ۲۴۰ کیلوهرتز،
+                    حد بالای انحراف قابل آشکارسازی برابر
+                    ۱۲۰ کیلوهرتز است:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \boxed{\Delta f\lt120\,\mathrm{kHz}}
+                    \]
+                </div>
+
+                <p>
+                    در خود این مقدار به دلیل ابهام فاز،
+                    بازیابی بدون خطا تضمین نمی‌شود.
+                </p>
+
+                <p>
+                    اگر انحراف فرکانس واردشده در تنظیمات
+                    گیرنده دو برابر مقدار واقعی باشد،
+                    بهره تمایزگر نصف مقدار مورد نیاز خواهد شد:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \hat m[n]=
+                    \frac{f_s}{2\pi(2\Delta f)}
+                    \frac{2\pi\Delta f}{f_s}m[n]
+                    =\frac{1}{2}m[n]
+                    \]
+                </div>
+
+                <p>
+                    در این حالت دامنه پیام خروجی نصف
+                    می‌شود، ولی شکل پیام در حالت ایده‌آل
+                    تغییری نمی‌کند. کاهش سطح خروجی برابر
+                    ۶٫۰۲ دسی‌بل است.
+                </p>
+
+            </div>
+
+
+            <div class="subsection">
+
+                <h3>۲-۴. مقایسه آشکارساز همدوس و ناهمدوس</h3>
+
+                <div class="table-wrap">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>معیار</th>
+                                <th dir="ltr">Quadrature Demod</th>
+                                <th dir="ltr">PLL Frequency Detector</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>پارامترهای طراحی</td>
+                                <td>
+                                    Gain بر اساس نرخ نمونه‌برداری
+                                    و انحراف فرکانس
+                                </td>
+                                <td>
+                                    Loop Bandwidth، حدود
+                                    فرکانس و بهره خروجی
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>عملکرد بالاتر از آستانه</td>
+                                <td>
+                                    بازیابی مستقیم پیام از اختلاف
+                                    فاز نمونه‌های متوالی
+                                </td>
+                                <td>
+                                    دنبال کردن فرکانس لحظه‌ای
+                                    و امکان کاهش نویز با تنظیم
+                                    مناسب پهنای حلقه
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>عملکرد نزدیک آستانه</td>
+                                <td>
+                                    حساس به تغییرات ناگهانی فاز
+                                    و ایجاد پالس‌های نویز
+                                </td>
+                                <td>
+                                    امکان کاهش آستانه در صورت
+                                    حفظ قفل حلقه
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>خطای فرکانس حامل</td>
+                                <td>
+                                    ایجاد مؤلفه DC در خروجی؛
+                                    بدون نیاز به قفل اولیه
+                                </td>
+                                <td>
+                                    محدود به محدوده قفل و اکتساب
+                                    حلقه؛ ایجاد مؤلفه DC در صورت
+                                    وجود آفست فرکانس
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>بار محاسباتی</td>
+                                <td>
+                                    کمتر؛ ضرب مختلط و محاسبه
+                                    آرگومان
+                                </td>
+                                <td>
+                                    بیشتر؛ محاسبه خطای فاز
+                                    و به‌روزرسانی فرکانس و فاز
+                                    نوسان‌ساز
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    با بزرگ شدن شاخص مدولاسیون، پهنای
+                    باند سیگنال FM نسبت به پهنای باند
+                    پیام افزایش می‌یابد:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \frac{B_T}{W}
+                    \approx2\left(\frac{\Delta f}{W}+1\right)
+                    \]
+                </div>
+
+                <p>
+                    در این شرایط می‌توان پهنای حلقه PLL
+                    را به‌گونه‌ای انتخاب کرد که تغییرات پیام
+                    را دنبال کند، ولی از پهنای باند کانال
+                    کوچک‌تر باشد. در نتیجه نویز کمتری بر
+                    تخمین فرکانس اثر می‌گذارد و امکان حفظ
+                    قفل در CNRهای پایین‌تر فراهم می‌شود.
+                    به همین دلیل مزیت PLL از نظر کاهش
+                    آستانه برای شاخص‌های مدولاسیون بزرگ‌تر
+                    می‌تواند بیشتر باشد.
+                </p>
+
+                <p>
+                    البته کاهش بیش از حد پهنای حلقه باعث
+                    می‌شود PLL نتواند تغییرات سریع فرکانس
+                    را دنبال کند. در این حالت خروجی دچار
+                    اعوجاج شده و ممکن است قفل حلقه نیز
+                    از دست برود.
+                </p>
+
+            </div>
+
+
+            <div class="subsection">
+
+                <h3>۲-۵. بهبود FM و توان متناظر با آستانه</h3>
+
+                <p>
+                    نسبت حامل به نویز ورودی در پهنای باند
+                    کانال به‌صورت زیر تعریف می‌شود:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \mathrm{CNR}=\frac{P_c}{N_0B_T}
+                    \]
+                </div>
+
+                <p>
+                    با جای‌گذاری این رابطه در رابطه SNR
+                    خروجی تمایزگر داریم:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \begin{aligned}
+                    \mathrm{SNR}_o
+                    &=\frac{3}{2}
+                    \left(\frac{\Delta f}{W}\right)^2
+                    \frac{B_T}{W}
+                    \frac{P_c}{N_0B_T}\\
+                    &=\frac{3P_c\Delta f^2}{2N_0W^3}
+                    \end{aligned}
+                    \]
+                </div>
+
+                <p>
+                    بنابراین اگر توان دریافتی، چگالی طیفی
+                    نویز و پهنای باند پیام ثابت باشند،
+                    SNR خروجی با مربع انحراف فرکانس
+                    متناسب است. با دو برابر کردن انحراف:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \frac{\mathrm{SNR}_{o,2}}
+                         {\mathrm{SNR}_{o,1}}
+                    =\frac{(2\Delta f)^2}{\Delta f^2}=4
+                    \]
+                </div>
+
+                <div class="formula">
+                    \[
+                    \boxed{
+                    \Delta\mathrm{SNR}_o
+                    =10\log_{10}(4)=6.02\,\mathrm{dB}
+                    }
+                    \]
+                </div>
+
+                <p>
+                    از طرف دیگر، توان متناظر با آستانه
+                    ۱۰ دسی‌بل از رابطه زیر به دست می‌آید:
+                </p>
+
+                <div class="formula">
+                    \[
+                    P_{\mathrm{th}}=10N_0B_T
+                    \]
+                </div>
+
+                <p>
+                    پهنای باند کانال پیش و پس از دو برابر
+                    کردن انحراف، با تقریب کارسون برابر است با:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \begin{aligned}
+                    B_{T,1}&=2(\Delta f+W)\\
+                    B_{T,2}&=2(2\Delta f+W)
+                    \end{aligned}
+                    \]
+                </div>
+
+                <p>
+                    تغییر توان متناظر با آستانه برابر خواهد بود با:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \boxed{
+                    \Delta P_{\mathrm{th,dB}}
+                    =10\log_{10}
+                    \left(
+                    \frac{2\Delta f+W}{\Delta f+W}
+                    \right)
+                    }
+                    \]
+                </div>
+
+                <div class="table-wrap">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>حالت</th>
+                                <th dir="ltr">Δf (kHz)</th>
+                                <th dir="ltr">W (kHz)</th>
+                                <th dir="ltr">ΔP_th (dB)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>لینک NBFM</td>
+                                <td dir="ltr">5</td>
+                                <td dir="ltr">3</td>
+                                <td dir="ltr">2.11</td>
+                            </tr>
+                            <tr>
+                                <td>پخش FM مونو</td>
+                                <td dir="ltr">75</td>
+                                <td dir="ltr">15</td>
+                                <td dir="ltr">2.63</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    در حالت پهن‌باند، یعنی زمانی که
+                    \(\Delta f\gg W\)،
+                    افزایش توان آستانه به ۳٫۰۱ دسی‌بل
+                    نزدیک می‌شود. بنابراین بهبود ۶ دسی‌بلی
+                    SNR با افزایش توان لازم برای باقی ماندن
+                    بالای آستانه همراه است. این بهبود تنها
+                    در صورتی برقرار است که گیرنده پس از
+                    افزایش انحراف نیز بالاتر از آستانه کار کند.
+                </p>
+
+            </div>
+
+
+            <div class="subsection">
+
+                <h3>۲-۶. اثر خطای فرکانس حامل</h3>
+
+                <p>
+                    در صورت وجود اختلاف فرکانس \(\delta f\)
+                    بین نوسان‌ساز فرستنده و گیرنده،
+                    پوش مختلط سیگنال دریافتی برابر است با:
+                </p>
+
+                <div class="formula">
+                    \[
+                    r[n]=Ae^{j\left(
+                    \phi[n]+\frac{2\pi\delta f}{f_s}n
+                    \right)}
+                    \]
+                </div>
+
+                <p>اختلاف فاز دو نمونه متوالی برابر خواهد بود با:</p>
+
+                <div class="formula">
+                    \[
+                    y[n]=
+                    \frac{2\pi\Delta f}{f_s}m[n]
+                    +\frac{2\pi\delta f}{f_s}
+                    \]
+                </div>
+
+                <p>با اعمال بهره تمایزگر داریم:</p>
+
+                <div class="formula">
+                    \[
+                    \boxed{
+                    \hat m[n]=m[n]+\frac{\delta f}{\Delta f}
+                    }
+                    \]
+                </div>
+
+                <p>
+                    بنابراین خطای فرکانس حامل به‌صورت
+                    یک مؤلفه DC در خروجی ظاهر می‌شود،
+                    به شرط آنکه سیگنال از فیلتر کانال عبور
+                    کند و پیچش فاز رخ ندهد.
+                </p>
+
+                <p>
+                    برای مجموع خطای نوسان‌سازها برابر
+                    ۳۰ ppm در فرکانس کاری ۴۳۴ مگاهرتز:
+                </p>
+
+                <div class="formula">
+                    \[
+                    |\delta f|_{\max}
+                    =434\times10^6\times30\times10^{-6}
+                    \]
+                </div>
+
+                <div class="formula">
+                    \[
+                    \boxed{
+                    |\delta f|_{\max}=13020\,\mathrm{Hz}
+                    }
+                    \]
+                </div>
+
+                <p>
+                    برای انحراف ۵ کیلوهرتز، اندازه مؤلفه
+                    DC خروجی در بدترین حالت برابر خواهد بود با:
+                </p>
+
+                <div class="formula">
+                    \[
+                    \frac{|\delta f|}{\Delta f}
+                    =\frac{13.02}{5}=2.604
+                    \]
+                </div>
+
+                <p>
+                    در لینک NBFM مورد نظر، پهنای باند
+                    کل سیگنال ۱۶ کیلوهرتز و نیم‌پهنای باند
+                    آن ۸ کیلوهرتز است. خطای فرکانس
+                    ۱۳٫۰۲ کیلوهرتزی حتی از نیم‌پهنای باند
+                    کانال نیز بزرگ‌تر است. در این وضعیت
+                    ممکن است مرکز سیگنال از باند عبور
+                    فیلتر خارج شود و بخش قابل توجهی از
+                    سیگنال حذف شود.
+                </p>
+
+                <p>
+                    به همین دلیل لازم است آفست فرکانس
+                    پیش از اعمال فیلتر باریک کانال اصلاح شود.
+                    حذف مؤلفه DC پس از آشکارسازی به‌تنهایی
+                    کافی نیست، زیرا بخش حذف‌شده سیگنال
+                    را بازیابی نمی‌کند.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Task 3 -->
+
+        <section class="report-section" id="task3">
+
+            <h2>تکلیف ۳: محاسبات طراحی</h2>
+
+            <p class="intro">
+                برای طراحی جلسه اول، نرخ نمونه‌برداری اولیه
+                ۲٫۴ میلیون نمونه بر ثانیه، نرخ ورودی آشکارساز
+                ۲۴۰ کیلوهرتز و نرخ نمونه‌برداری صوت
+                ۴۸ کیلوهرتز در نظر گرفته شده‌اند.
+                در حالت WFM، پهنای باند پیام مونو
+                ۱۵ کیلوهرتز و در حالت NBFM،
+                پهنای باند پیام ۳ کیلوهرتز فرض شده است.
+            </p>
+
+
+            <h3>۳-۱. زنجیره نرخ نمونه‌برداری</h3>
+
+            <p>
+                برای رسیدن از نرخ اولیه به نرخ ورودی آشکارساز،
+                ضریب کاهش نرخ برابر است با:
+            </p>
+
+            <div class="formula">
+                \[
+                D_1=
+                \frac{2.4\times10^6}{240\times10^3}
+                =10
+                \]
+            </div>
+
+            <p>
+                پس از آشکارسازی، برای رسیدن به نرخ
+                نمونه‌برداری کارت صدا داریم:
+            </p>
+
+            <div class="formula">
+                \[
+                D_2=\frac{240}{48}=5
+                \]
+            </div>
+
+            <div class="formula">
+                \[
+                2.4\,\mathrm{MS/s}
+                \xrightarrow{\downarrow10}
+                240\,\mathrm{kS/s}
+                \xrightarrow{\mathrm{FM\ Demod}}
+                240\,\mathrm{kS/s}
+                \xrightarrow{\downarrow5}
+                48\,\mathrm{kS/s}
+                \]
+            </div>
+
+            <p>
+                در هر دو مرحله باید پیش از کاهش نرخ،
+                فیلتر مناسب اعمال شود. در فیلتر صوت،
+                فرکانس نایکوئیست پس از کاهش نرخ برابر
+                ۲۴ کیلوهرتز است و بنابراین امکان حفظ
+                باند صوتی تا ۱۵ کیلوهرتز وجود دارد.
+            </p>
+
+            <p class="aside-note">
+                نرخ ۲۴۰ کیلوهرتز برای دریافت WFM مونو
+                با پهنای باند تقریبی ۱۸۰ کیلوهرتز مناسب
+                است. برای استریو، پهنای باند حاصل از تقریب
+                کارسون ۲۵۶ کیلوهرتز است. بنابراین در صورت
+                نیاز به حفظ تمام این پهنای باند در بخش دوم
+                آزمایش، می‌توان نرخ میانی بالاتری مانند
+                ۴۸۰ کیلوهرتز را در نظر گرفت.
+            </p>
+
+
+            <h3>۳-۲. طراحی فیلتر کانال</h3>
+
+            <p>
+                تعداد ضرایب فیلتر FIR با پنجره همینگ از
+                تقریب زیر برآورد می‌شود:
+            </p>
+
+            <div class="formula">
+                \[
+                N\approx\frac{3.3f_s}{\Delta f_{\mathrm{tr}}}
+                \]
+            </div>
+
+            <p>
+                <strong>فیلتر WFM.</strong>
+                پهنای باند کارسون برای دریافت مونو
+                ۱۸۰ کیلوهرتز است. بنابراین لبه باند عبور
+                را برابر ۹۰ کیلوهرتز در نظر می‌گیریم.
+                با انتخاب لبه باند توقف در ۱۱۰ کیلوهرتز،
+                پهنای گذار برابر ۲۰ کیلوهرتز و فرکانس
+                قطع اسمی در مرکز باند گذار برابر
+                ۱۰۰ کیلوهرتز خواهد بود.
+            </p>
+
+            <div class="formula">
+                \[
+                N_{\mathrm{WFM}}
+                \approx\frac{3.3(2.4\times10^6)}
+                             {20\times10^3}
+                =396
+                \]
+            </div>
+
+            <p>
+                با انتخاب تعداد فرد ضرایب، مقدار پیشنهادی
+                ۳۹۷ است. لبه باند توقف نیز از فرکانس
+                نایکوئیست نرخ میانی، یعنی ۱۲۰ کیلوهرتز،
+                کوچک‌تر است.
+            </p>
+
+            <p>
+                <strong>فیلتر NBFM.</strong>
+                برای انحراف ۵ کیلوهرتز و پهنای باند
+                پیام ۳ کیلوهرتز، نیم‌پهنای باند کارسون
+                برابر ۸ کیلوهرتز است. لبه باند عبور را
+                در ۸ و لبه باند توقف را در ۱۲ کیلوهرتز
+                قرار می‌دهیم. در این صورت فرکانس قطع
+                اسمی ۱۰ کیلوهرتز و پهنای گذار
+                ۴ کیلوهرتز خواهد بود.
+            </p>
+
+            <div class="formula">
+                \[
+                N_{\mathrm{NBFM}}
+                \approx\frac{3.3(2.4\times10^6)}
+                             {4\times10^3}
+                =1980
+                \]
+            </div>
+
+            <p>
+                تعداد فرد ضرایب برابر ۱۹۸۱ انتخاب
+                می‌شود. به دلیل تعداد نسبتاً زیاد ضرایب،
+                می‌توان در پیاده‌سازی عملی کاهش نرخ را
+                در چند مرحله انجام داد تا بار محاسباتی
+                کاهش یابد.
+            </p>
+
+            <p class="aside-note">
+                در طراحی فیلتر NBFM فرض شده است که
+                آفست فرکانس حامل از قبل اصلاح شده باشد.
+                تعداد ضرایب محاسبه‌شده تقریبی است و ممکن
+                است با تعداد ضرایب تولیدشده توسط تابع
+                طراحی فیلتر GNU Radio تفاوت داشته باشد.
+            </p>
+
+
+            <h3>۳-۳. Gain آشکارساز و Sensitivity مدولاتور</h3>
+
+            <p>
+                برای نرخ نمونه‌برداری ۲۴۰ کیلوهرتز
+                و انحراف فرکانس ۵ کیلوهرتز، حساسیت
+                بلوک Frequency Mod برابر است با:
+            </p>
+
+            <div class="formula">
+                \[
+                k_f=\frac{2\pi\Delta f}{f_s}
+                =\frac{2\pi(5000)}{240000}
+                \]
+            </div>
+
+            <div class="formula">
+                \[
+                \boxed{k_f=0.130900\,\mathrm{rad/sample}}
+                \]
+            </div>
+
+            <p>
+                بهره بلوک Quadrature Demod معکوس
+                ضریب فوق است:
+            </p>
+
+            <div class="formula">
+                \[
+                G_{\mathrm{demod}}
+                =\frac{f_s}{2\pi\Delta f}
+                =\frac{240000}{2\pi(5000)}
+                \]
+            </div>
+
+            <div class="formula">
+                \[
+                \boxed{G_{\mathrm{NBFM}}=7.639437}
+                \]
+            </div>
+
+            <p>
+                برای دریافت WFM با انحراف فرکانس
+                ۷۵ کیلوهرتز نیز داریم:
+            </p>
+
+            <div class="formula">
+                \[
+                G_{\mathrm{WFM}}
+                =\frac{240000}{2\pi(75000)}
+                =0.509296
+                \]
+            </div>
+
+            <p>
+                خروجی بلوک PLL Frequency Detector نیز
+                برای بازیابی دامنه نرمال‌شده پیام باید در
+                بهره متناظر با انحراف فرکانس ضرب شود.
+            </p>
+
+
+            <h3>۳-۴. طراحی پارامترهای PLL</h3>
+
+            <p>
+                محدوده فرکانسی PLL باید انحراف فرکانس
+                سیگنال و خطای باقیمانده حامل را پوشش دهد.
+                برای WFM، محدوده مثبت و منفی
+                ۹۰ کیلوهرتز و برای NBFM، محدوده
+                مثبت و منفی ۸ کیلوهرتز را انتخاب می‌کنیم.
+            </p>
+
+            <p>
+                پارامترهای Max Phase/sample و
+                Min Phase/sample در بلوک
+                PLL Frequency Detector برحسب رادیان
+                بر نمونه هستند. بنابراین:
+            </p>
+
+            <div class="formula">
+                \[
+                \omega_{\max}=\frac{2\pi f_{\max}}{f_s},
+                \qquad
+                \omega_{\min}=-\omega_{\max}
+                \]
+            </div>
+
+            <div class="formula">
+                \[
+                \begin{aligned}
+                \omega_{\max,\mathrm{WFM}}
+                &=\frac{2\pi(90000)}{240000}
+                =2.35619\\
+                \omega_{\max,\mathrm{NBFM}}
+                &=\frac{2\pi(8000)}{240000}
+                =0.20944
+                \end{aligned}
+                \]
+            </div>
+
+            <p>
+                برای تعیین Loop Bandwidth باید علاوه
+                بر کاهش نویز، توانایی حلقه در دنبال کردن
+                تغییرات فرکانس پیام را نیز در نظر گرفت.
+                برای این منظور پاسخ فرکانسی مدل خطی‌شده
+                PLL را بررسی می‌کنیم.
+            </p>
+
+            <p>
+                در پیاده‌سازی حلقه مرتبه دوم GNU Radio،
+                با تعریف \(L\) به‌عنوان پارامتر
+                Loop Bandwidth و با ضریب میرایی پیش‌فرض،
+                ضرایب حلقه به‌صورت زیر محاسبه می‌شوند:
+            </p>
+
+            <div class="formula">
+                \[
+                \zeta=\frac{1}{\sqrt{2}},
+                \qquad
+                D=1+2\zeta L+L^2
+                \]
+            </div>
+
+            <div class="formula">
+                \[
+                \alpha_L=\frac{4\zeta L}{D},
+                \qquad
+                \beta_L=\frac{4L^2}{D}
+                \]
+            </div>
+
+            <p>
+                روابط به‌روزرسانی تخمین فرکانس و فاز،
+                بدون در نظر گرفتن محدودیت فرکانسی و
+                پیچش فاز، عبارت‌اند از:
+            </p>
+
+            <div class="formula">
+                \[
+                \begin{aligned}
+                e[n]&=\phi[n]-\hat\theta[n]\\
+                \hat\omega[n+1]
+                &=\hat\omega[n]+\beta_Le[n]\\
+                \hat\theta[n+1]
+                &=\hat\theta[n]+\hat\omega[n+1]
+                +\alpha_Le[n]
+                \end{aligned}
+                \]
+            </div>
+
+            <p>
+                با اعمال تبدیل Z به روابط فوق، تابع انتقال
+                تخمین فرکانس نسبت به اختلاف فاز ورودی،
+                در حالت خطی‌شده، به دست می‌آید:
+            </p>
+
+            <div class="formula">
+                \[
+                H(z)=
+                \frac{\beta_Lz}
+                {(z-1)^2+
+                (\alpha_L+\beta_L)(z-1)+\beta_L}
+                \]
+            </div>
+
+            <p>
+                با جای‌گذاری \(z=e^{j2\pi f/f_s}\)
+                و محاسبه اندازه پاسخ فرکانسی در لبه باند
+                پیام، مقادیر جدول زیر به دست می‌آیند.
+            </p>
+
+            <div class="table-wrap">
+
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th dir="ltr">Loop Bandwidth</th>
+                            <th dir="ltr">|H(15 kHz)| (dB)</th>
+                            <th dir="ltr">|H(3 kHz)| (dB)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td dir="ltr">0.05</td>
+                            <td dir="ltr">−23.67</td>
+                            <td dir="ltr">−1.39</td>
+                        </tr>
+
+                        <tr>
+                            <td dir="ltr">0.08</td>
+                            <td dir="ltr">−15.60</td>
+                            <td dir="ltr">−0.23</td>
+                        </tr>
+
+                        <tr>
+                            <td dir="ltr">0.15</td>
+                            <td dir="ltr">−5.78</td>
+                            <td dir="ltr">−0.01</td>
+                        </tr>
+
+                        <tr>
+                            <td dir="ltr">0.20</td>
+                            <td dir="ltr">−2.63</td>
+                            <td dir="ltr">+0.01</td>
+                        </tr>
+
+                        <tr>
+                            <td dir="ltr">0.25</td>
+                            <td dir="ltr">−1.13</td>
+                            <td dir="ltr">+0.01</td>
+                        </tr>
+
+                        <tr>
+                            <td dir="ltr">0.26</td>
+                            <td dir="ltr">−0.94</td>
+                            <td dir="ltr">+0.01</td>
+                        </tr>
+
+                        <tr>
+                            <td dir="ltr">0.30</td>
+                            <td dir="ltr">−0.43</td>
+                            <td dir="ltr">+0.01</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p>
+                با توجه به نتایج جدول، مقادیر ۰٫۳۰
+                برای WFM و ۰٫۰۸ برای NBFM به‌عنوان
+                تنظیمات اولیه انتخاب می‌شوند. در هر دو
+                حالت، افت دامنه در لبه باند پیام در مدل
+                خطی‌شده کمتر از یک دسی‌بل است.
+            </p>
+
+            <p>
+                با استفاده از رابطه تقریبی پهنای نویز
+                حلقه در دستورکار داریم:
+            </p>
+
+            <div class="formula">
+                \[
+                B_L\approx1.06Lf_s
+                \]
+            </div>
+
+            <div class="formula">
+                \[
+                \begin{aligned}
+                B_{L,\mathrm{WFM}}
+                &\approx1.06(0.30)(240000)\\
+                &=76.32\,\mathrm{kHz}\\[6pt]
+                B_{L,\mathrm{NBFM}}
+                &\approx1.06(0.08)(240000)\\
+                &=20.35\,\mathrm{kHz}
+                \end{aligned}
+                \]
+            </div>
+
+            <p>
+                این مقادیر با هدف حفظ پهنای باند پیام
+                انتخاب شده‌اند. در آزمایشگاه، پس از برقراری
+                قفل PLL می‌توان پهنای حلقه را به‌تدریج
+                کاهش داد و تأثیر آن را بر کیفیت صوت و
+                نویز خروجی بررسی کرد.
+            </p>
+
+            <p class="aside-note">
+                مقادیر فوق حاصل تحلیل مدل خطی‌شده حلقه
+                هستند و از اجرای عملی یا شبیه‌سازی GNU Radio
+                به دست نیامده‌اند. در حضور نویز زیاد، محدودیت
+                فرکانسی و خطای فاز بزرگ، رفتار واقعی حلقه
+                ممکن است با این مدل متفاوت باشد. همچنین
+                رابطه پهنای نویز حلقه یک تقریب است.
+            </p>
+
+
+            <h3>۳-۵. محاسبه تضعیف فرستنده</h3>
+
+            <p>
+                مطابق مقادیر نمونه دستورکار، بیشینه توان
+                فرستنده PlutoSDR برابر ۷+ dBm،
+                تضعیف‌گر خارجی برابر ۳۰ dB و تلفات
+                کابل حدود ۰٫۵ dB در نظر گرفته می‌شود.
+            </p>
+
+            <div class="formula">
+                \[
+                P_{\mathrm{RX}}=
+                P_{\mathrm{TX,max}}-A_{\mathrm{TX}}
+                -A_{\mathrm{ext}}-L_{\mathrm{cable}}
+                \]
+            </div>
+
+            <p>
+                برای رسیدن به توان منفی ۶۰ dBm
+                در ورودی گیرنده داریم:
+            </p>
+
+            <div class="formula">
+                \[
+                -60=7-A_{\mathrm{TX}}-30-0.5
+                \]
+            </div>
+
+            <div class="formula">
+                \[
+                \boxed{A_{\mathrm{TX}}=36.5\,\mathrm{dB}}
+                \]
+            </div>
+
+            <p>
+                توان پیش‌بینی‌شده در ورودی گیرنده
+                ۵۰ دسی‌بل کمتر از سقف مجاز منفی
+                ۱۰ dBm است. البته مقدار واقعی توان
+                خروجی فرستنده به فرکانس کاری و مشخصات
+                دستگاه بستگی دارد. در اتصال عملی باید
+                از تضعیف‌گر خارجی استفاده کرده و ارسال
+                را با کمترین توان آغاز کنیم.
+            </p>
+
+
+            <h3>۳-۶. جدول طراحی جلسه اول</h3>
+
+            <div class="table-wrap">
+
+                <table class="data-table design-table">
+
+                    <thead>
+                        <tr>
+                            <th>کمیت</th>
+                            <th>مقدار</th>
+                            <th>دلیل انتخاب</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td class="design-name">
+                                زنجیره نرخ نمونه‌برداری
+                            </td>
+                            <td>
+                                <span class="parameter">
+                                    2.4 MS/s → 240 kS/s
+                                </span>
+                                <span class="parameter">
+                                    240 kS/s → 48 kS/s
+                                </span>
+                                <span class="parameter">
+                                    D₁ = 10, D₂ = 5
+                                </span>
+                            </td>
+                            <td>
+                                حفظ پهنای باند WFM مونو و
+                                رسیدن به نرخ نمونه‌برداری صوت
+                                با ضرایب کاهش نرخ صحیح.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="design-name">
+                                فیلتر کانال WFM
+                            </td>
+                            <td>
+                                <span class="parameter">
+                                    Cutoff = 100 kHz
+                                </span>
+                                <span class="parameter">
+                                    Transition = 20 kHz
+                                </span>
+                                <span class="parameter">
+                                    N ≈ 397
+                                </span>
+                            </td>
+                            <td>
+                                نیم‌پهنای باند کارسون ۹۰ کیلوهرتز
+                                و لبه باند توقف ۱۱۰ کیلوهرتز،
+                                کمتر از فرکانس نایکوئیست
+                                نرخ میانی.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="design-name">
+                                فیلتر کانال NBFM
+                            </td>
+                            <td>
+                                <span class="parameter">
+                                    Cutoff = 10 kHz
+                                </span>
+                                <span class="parameter">
+                                    Transition = 4 kHz
+                                </span>
+                                <span class="parameter">
+                                    N ≈ 1981
+                                </span>
+                            </td>
+                            <td>
+                                نیم‌پهنای باند کارسون ۸ کیلوهرتز
+                                و لبه باند توقف ۱۲ کیلوهرتز.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="design-name">
+                                Gain و Sensitivity
+                                برای انحراف ۵ کیلوهرتز
+                            </td>
+                            <td>
+                                <span class="parameter">
+                                    Gain = 7.63944
+                                </span>
+                                <span class="parameter">
+                                    Sensitivity = 0.13090
+                                </span>
+                            </td>
+                            <td>
+                                محاسبه بر اساس روابط
+                                \(f_s/(2\pi\Delta f)\)
+                                و \(2\pi\Delta f/f_s\).
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="design-name">
+                                PLL برای WFM
+                            </td>
+                            <td>
+                                <span class="parameter">
+                                    Loop BW = 0.30
+                                </span>
+                                <span class="parameter">
+                                    Max = +2.35619
+                                </span>
+                                <span class="parameter">
+                                    Min = −2.35619
+                                </span>
+                            </td>
+                            <td>
+                                محدوده فرکانسی مثبت و منفی
+                                ۹۰ کیلوهرتز و افت دامنه نظری
+                                حدود ۰٫۴۳ دسی‌بل در
+                                فرکانس ۱۵ کیلوهرتز.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="design-name">
+                                PLL برای NBFM
+                            </td>
+                            <td>
+                                <span class="parameter">
+                                    Loop BW = 0.08
+                                </span>
+                                <span class="parameter">
+                                    Max = +0.20944
+                                </span>
+                                <span class="parameter">
+                                    Min = −0.20944
+                                </span>
+                            </td>
+                            <td>
+                                محدوده فرکانسی مثبت و منفی
+                                ۸ کیلوهرتز پس از اصلاح آفست؛
+                                افت دامنه نظری حدود ۰٫۲۳
+                                دسی‌بل در ۳ کیلوهرتز.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="design-name">
+                                تضعیف داخلی فرستنده
+                            </td>
+                            <td>
+                                <span class="parameter">
+                                    36.5 dB
+                                </span>
+                            </td>
+                            <td>
+                                رسیدن به توان منفی
+                                ۶۰ dBm در ورودی گیرنده
+                                بر اساس بودجه توان پیوند کابلی.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Task 4 -->
+
+        <section class="report-section" id="task4">
+
+            <h2>تکلیف ۴: پیش‌بینی نتایج</h2>
+
+            <p>
+                مقادیر نظری مورد انتظار برای جلسه اول
+                در جدول زیر آمده‌اند. ستون اندازه‌گیری پس
+                از انجام آزمایش تکمیل خواهد شد.
+            </p>
+
+            <div class="table-wrap">
+
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>ردیف</th>
+                            <th>کمیت</th>
+                            <th>پیش‌بینی</th>
+                            <th>اندازه‌گیری</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td dir="ltr">1</td>
+                            <td>
+                                دو انحراف فرکانس صفرکننده
+                                حامل برای پیام ۱ کیلوهرتزی
+                            </td>
+                            <td dir="ltr">
+                                2404.83 Hz<br/>
+                                5520.08 Hz
+                            </td>
+                            <td>—</td>
+                        </tr>
+
+                        <tr>
+                            <td dir="ltr">2</td>
+                            <td>
+                                پهنای باند لینک NBFM با
+                                انحراف ۵ کیلوهرتز و پیام
+                                ۳ کیلوهرتزی
+                            </td>
+                            <td dir="ltr">16 kHz</td>
+                            <td>—</td>
+                        </tr>
+
+                        <tr>
+                            <td dir="ltr">3</td>
+                            <td>
+                                توان ورودی گیرنده با تضعیف
+                                داخلی فرستنده برابر ۴۰ دسی‌بل
+                            </td>
+                            <td dir="ltr">−63.5 dBm</td>
+                            <td>—</td>
+                        </tr>
+
+                        <tr>
+                            <td dir="ltr">4</td>
+                            <td>
+                                خطای فرکانس فرستنده و
+                                گیرنده در فرکانس کاری تیم
+                            </td>
+                            <td dir="ltr">≤ 13020 Hz</td>
+                            <td>—</td>
+                        </tr>
+
+                        <tr>
+                            <td dir="ltr">5</td>
+                            <td>
+                                کمترین Loop Bandwidth
+                                برای دریافت صوت WFM
+                                با افت دامنه کمتر از یک دسی‌بل
+                            </td>
+                            <td dir="ltr">
+                                ≈ 0.26 rad/sample
+                            </td>
+                            <td>—</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p>
+                پهنای باند لینک NBFM از قاعده کارسون
+                محاسبه شده است:
+            </p>
+
+            <div class="formula">
+                \[
+                B_{T,\mathrm{NBFM}}
+                \approx2(5+3)=16\,\mathrm{kHz}
+                \]
+            </div>
+
+            <p>
+                برای تضعیف فرستنده برابر ۴۰ دسی‌بل،
+                توان دریافتی با فرض مشخصات پیوند
+                کابلی دستورکار برابر است با:
+            </p>
+
+            <div class="formula">
+                \[
+                P_{\mathrm{RX}}
+                =7-40-30-0.5=-63.5\,\mathrm{dBm}
+                \]
+            </div>
+
+            <p>
+                در ردیف چهارم، فرکانس کاری ۴۳۴ مگاهرتز
+                و مجموع خطای نوسان‌سازها برابر ۳۰ ppm
+                فرض شده است. مقدار محاسبه‌شده حد بالای
+                خطا است و لزوماً با مقدار واقعی خطای
+                فرکانس برابر نیست.
+            </p>
+
+            <p>
+                برای ردیف پنجم، معیار طراحی را افت دامنه
+                کمتر از یک دسی‌بل در باند صوتی تا
+                ۱۵ کیلوهرتز در نظر گرفته‌ایم. بر اساس
+                پاسخ فرکانسی محاسبه‌شده در تکلیف ۳،
+                مقدار حدود ۰٫۲۶ برای Loop Bandwidth
+                پیش‌بینی می‌شود. برای شروع آزمایش مقدار
+                ۰٫۳۰ انتخاب شده است.
+            </p>
+
+            <p class="aside-note">
+                معیار یک دسی‌بل تنها افت دامنه را مشخص
+                می‌کند و به معنی نبود اعوجاج فاز یا
+                اعوجاج غیرخطی نیست. کمترین پهنای حلقه
+                قابل استفاده با توجه به محتوای صوت،
+                سطح نویز و وضعیت قفل PLL در آزمایشگاه
+                تعیین خواهد شد.
+            </p>
+
+        </section>
+
+
+        <!-- Task 5 -->
+
+        <section class="report-section" id="task5">
+
+            <h2>تکلیف ۵: خطاهای احتمالی</h2>
+
+            <div class="table-wrap">
+
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>خطای احتمالی</th>
+                            <th>پیامد</th>
+                            <th>روش پیشگیری</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>
+                                اتصال مستقیم فرستنده به
+                                گیرنده یا انتخاب توان
+                                ارسال بیش از حد
+                            </td>
+                            <td>
+                                اشباع گیرنده و احتمال آسیب
+                                به مدار ورودی RF
+                            </td>
+                            <td>
+                                محاسبه بودجه توان پیش از
+                                اتصال، استفاده از تضعیف‌گر
+                                خارجی ۳۰ دسی‌بل و شروع
+                                ارسال با کمترین توان.
+                                توان ورودی از سقف مجاز
+                                منفی ۱۰ dBm بیشتر نشود.
+                                ارسال فقط از طریق کابل
+                                و تضعیف‌گر و در فرکانس
+                                تعیین‌شده انجام شود.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                انتخاب نادرست نرخ نمونه‌برداری
+                                یا فیلتر کانال و اصلاح نکردن
+                                آفست فرکانس
+                            </td>
+                            <td>
+                                ایجاد Aliasing یا حذف
+                                بخشی از سیگنال مطلوب
+                            </td>
+                            <td>
+                                بررسی نرخ نمونه‌برداری
+                                در هر مرحله، اعمال فیلتر
+                                پیش از کاهش نرخ و اصلاح
+                                آفست فرکانس با استفاده از
+                                نمایشگر طیف پیش از اعمال
+                                فیلتر باریک NBFM.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                تنظیم نامناسب
+                                Loop Bandwidth در PLL
+                            </td>
+                            <td>
+                                در پهنای کم، اعوجاج پیام
+                                و احتمال از دست رفتن قفل؛
+                                در پهنای زیاد، افزایش نویز
+                                خروجی
+                            </td>
+                            <td>
+                                شروع با مقادیر پیشنهادی
+                                جدول طراحی، بررسی وضعیت
+                                قفل و کاهش تدریجی پهنای
+                                حلقه همراه با مقایسه
+                                خروجی PLL و Quadrature Demod.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- References -->
+
+        <section class="report-section" id="references">
+
+            <h2>مراجع</h2>
+
+            <ol class="references">
+
+                <li class="english-reference">
+
+                    J. G. Proakis and M. Salehi,
+                    <em>Communication Systems Engineering</em>,
+                    2nd ed., Prentice Hall, 2002.
+
+                    <br/>
+
+                    Angle Modulation and Noise in
+                    Angle-Modulation Systems.
+
+                </li>
+
+                <li>
+
+                    دستورکار پیش‌ازجلسه آزمایش رادیو FM،
+                    استریو و RDS، آزمایشگاه رادیو نرم‌افزار،
+                    دانشکده مهندسی برق دانشگاه صنعتی شریف.
+
+                </li>
+
+                <li class="english-reference">
+
+                    GNU Radio Project,
+                    <em>GNU Radio Wiki</em>.
+
+                    <a href="https://wiki.gnuradio.org/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Block Documentation
+                    </a>.
+
+                </li>
+
+                <li class="english-reference">
+
+                    GNU Radio Project,
+                    <em>Second-Order Control Loop Implementation</em>.
+
+                    <a href="https://github.com/gnuradio/gnuradio/blob/main/gr-blocks/lib/control_loop.cc"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Loop Gains
+                    </a>,
+
+                    <a href="https://github.com/gnuradio/gnuradio/blob/main/gr-blocks/include/gnuradio/blocks/control_loop.h"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Control Loop
+                    </a>.
+
+                </li>
+
+                <li class="english-reference">
+
+                    GNU Radio Project,
+                    <em>PLL Frequency Detector</em>.
+
+                    <a href="https://github.com/gnuradio/gnuradio/blob/main/gr-analog/lib/pll_freqdet_cf_impl.cc"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Implementation
+                    </a>.
+
+                </li>
+
+            </ol>
+
+        </section>
+
+
+    </article>
+
+</div>
+
+
+<footer class="bottom-bar">
+
+    <span>
+        دانشکده برق · آزمایشگاه رادیو نرم‌افزار
+    </span>
+
+    <a href="../index.html">بازگشت به صفحه اصلی</a>
+
+</footer>
+
+
+<script>
+
+const sections = Array.from(
+    document.querySelectorAll('.report-section')
+);
+
+const tocLinks = Array.from(
+    document.querySelectorAll('.toc a')
+);
+
+function updateActiveSection() {
+
+    let currentId = sections[0]?.id || '';
+
+    for (const section of sections) {
+
+        if (section.getBoundingClientRect().top <= 130) {
+            currentId = section.id;
+        } else {
+            break;
+        }
+
+    }
+
+    tocLinks.forEach(link => {
+
+        link.classList.toggle(
+            'active',
+            link.getAttribute('href') === '#' + currentId
+        );
+
+    });
+
+}
+
+let scrollScheduled = false;
+
+window.addEventListener('scroll', () => {
+
+    if (!scrollScheduled) {
+
+        window.requestAnimationFrame(() => {
+
+            updateActiveSection();
+            scrollScheduled = false;
+
+        });
+
+        scrollScheduled = true;
+
+    }
+
+}, { passive: true });
+
+window.addEventListener('resize', updateActiveSection);
+
+window.addEventListener('load', updateActiveSection);
+
+document.querySelectorAll('.toc-mobile a')
+    .forEach(link => {
+
+        link.addEventListener('click', () => {
+
+            const menu = document.querySelector('.toc-mobile');
+
+            if (menu) {
+                menu.open = false;
+            }
+
+        });
+
+    });
+
+updateActiveSection();
+
+</script>
+
+
+</body>
+
+</html>
