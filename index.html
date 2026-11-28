@@ -106,7 +106,7 @@
 
 <noscript>
   <p class="muted">
-    <a href="lab02/prelab.pdf">Open PDF report</a>
+    <a href="lab02/SDR-PreLab%202.pdf">Open PDF report</a>
   </p>
 </noscript>
 
@@ -194,9 +194,9 @@ async function discoverReport() {
   const download = document.getElementById('pdf-download');
   const status = document.getElementById('pdf-status');
   const badge = document.getElementById('report-badge');
-  const url = new URL('lab02/prelab.pdf', document.baseURI);
+  const url = new URL('lab02/SDR-PreLab%202.pdf', document.baseURI);
   if (window.location.protocol === 'file:') {
-    status.textContent = 'Report files included: lab02/prelab.html and lab02/prelab.pdf';
+    status.textContent = 'Report files included: lab02/prelab.html and lab02/SDR-PreLab%202.pdf';
     return;
   }
   const controller = new AbortController();
