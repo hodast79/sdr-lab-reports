@@ -1,0 +1,7 @@
+Input: User-provided voice recording; stereo converted to mono, trimmed 0.5–10.5 s
+Sample rate: 48000 Hz
+Samples: 480000
+Duration: 10.000000 s
+Normalized signal power: 0.005720779
+Round-trip: exact for all samples and possible code words at n=2..16
+RNG: np.random.default_rng(42)
