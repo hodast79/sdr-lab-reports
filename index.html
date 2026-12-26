@@ -2,11 +2,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Reports from our software-defined radio lab.">
-  <title>SDR Lab — Experiment Reports</title>
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxNDJjMzQiLz48cGF0aCBkPSJNMTAgMzZjOC0zMiAxNCAzMiAyMiAwUzQ2IDQgNTQgMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1YTg3MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reports from our software-defined radio lab.">
+<title>SDR Lab — Experiment Reports</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxNDJjMzQiLz48cGF0aCBkPSJNMTAgMzZjOC0zMiAxNCAzMiAyMiAwUzQ2IDQgNTQgMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1YTg3MiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" type="image/svg+xml">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap');
@@ -29,6 +29,7 @@ a{color:inherit;text-decoration:none}
 button,input{font:inherit}
 button,a,input,summary{-webkit-tap-highlight-color:transparent}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c46932;outline-offset:5px}
+
 .container{width:min(1180px,calc(100% - 80px));margin-inline:auto}
 .site-header{height:90px;background:var(--paper);border-bottom:1px solid var(--line)}
 .header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -40,59 +41,71 @@ nav a{font-size:14px;font-weight:500;color:var(--muted)}
 nav a:hover,nav .active{color:var(--ink)}
 .skip{position:absolute;top:-100px;z-index:100;background:white;padding:10px}
 .skip:focus{top:10px}
+
 .hero{background:var(--ink);color:var(--paper);overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:56px;padding-block:75px 64px}
 .eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;display:flex;align-items:center;gap:10px;margin:0 0 25px;color:#bad0d0}
 .tiny-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex:none}
-.eyebrow.dark{color:var(--green);margin-bottom:12px}
 .hero h1{font-family:Manrope,system-ui,sans-serif;font-weight:650;line-height:1.13;letter-spacing:-3px;font-size:clamp(42px,5.3vw,70px);margin:0 0 24px}
 .hero h1 em{font-family:var(--serif);font-weight:400;color:var(--orange)}
 .hero-description{color:#c3d1d3;max-width:450px;font-size:16px;line-height:1.9}
 .actions{display:flex;align-items:center;gap:25px;margin-top:30px;flex-wrap:wrap}
+
 .button{display:inline-flex;justify-content:center;align-items:center;gap:24px;font-weight:700;font-size:13px;padding:13px 20px;border:1px solid transparent;border-radius:5px;cursor:pointer;min-height:48px;transition:background .15s,transform .15s}
 .button:hover{transform:translateY(-2px)}
 .button.primary{background:var(--orange);color:#1e3035}
 .button.outline{background:transparent;border-color:#a9b9b7;color:var(--ink)}
 .button.outline:hover{background:#eaf0eb}
-.text-link{font-size:12px;color:#d3dfdf}
-.hero-meta{display:flex;gap:21px;font-size:9px;letter-spacing:2px;color:#91aaaf;margin-top:55px}
+
 .instrument{border:1px solid #3c555e;border-radius:10px;background:#132b33;box-shadow:0 24px 80px #081e2440;transform:rotate(-2deg)}
-.instrument-top,.instrument-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:monospace;font-size:9px;color:#a8bfc4;letter-spacing:.6px;padding:17px 20px}
-.instrument-top{border-bottom:1px solid #2a444d}
+.instrument-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:monospace;font-size:9px;color:#a8bfc4;letter-spacing:.6px;padding:17px 20px;border-bottom:1px solid #2a444d}
 .instrument-top i{display:inline-block;width:6px;height:6px;background:#8cbdad;border-radius:50%;margin-right:6px}
 .instrument-top>span:last-child{color:#708e96;font-size:8px}
 .instrument svg{display:block;width:100%}
-.instrument-bottom{padding:17px 20px;border-top:1px solid #2a444d;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0}
-.instrument-bottom b{color:var(--orange);font-family:monospace;margin-right:6px}
-.principles{border-bottom:1px solid var(--line);background:#eff2ec}
-.principle-grid{display:grid;grid-template-columns:repeat(3,1fr);padding-block:35px;gap:36px}
-.principle-grid>div+div{border-left:1px solid #d2dcd5;padding-left:35px}
-.mono{font-family:monospace;font-size:10px;letter-spacing:1.5px;color:var(--green)}
+
 h2,h3,h4{font-family:Manrope,system-ui,sans-serif;line-height:1.35}
 h2{font-size:30px;letter-spacing:-1px;margin:0 0 16px}
 h3{font-size:22px;letter-spacing:-.5px;margin:0 0 10px}
-.principle-grid h2{font-size:19px;letter-spacing:-.4px;margin:10px 0}
-.principle-grid p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
+
 .notebook{padding-block:55px 64px}
 .section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:25px}
 .section-heading h2{margin-bottom:0}
-.section-note{font-size:12px;color:var(--muted);padding-bottom:4px}
-.lab-card{display:flex;align-items:center;gap:34px;padding:33px;background:#fff;border:1px solid var(--line);border-radius:9px}
+
+.lab-card{
+  display:flex;
+  align-items:center;
+  gap:34px;
+  padding:33px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+
+/* Grouped pre-lab and report cards */
+.lab-group{
+  margin-bottom:18px;
+}
+
+.lab-group:last-child{
+  margin-bottom:0;
+}
+
+.lab-pair .lab-card:first-child{
+  border-radius:9px 9px 0 0;
+}
+
+.lab-pair .lab-card:last-child{
+  border-radius:0 0 9px 9px;
+  border-top:0;
+}
+
 .lab-number{font-size:65px;font-weight:500;line-height:1;font-family:Manrope,sans-serif;letter-spacing:-4px;width:110px;flex:none;border-right:1px solid var(--line);padding-right:32px}
 .lab-number span{display:block;font-family:monospace;font-size:8px;letter-spacing:1.4px;color:var(--muted);margin-top:15px}
 .lab-card-copy{flex:1}
 .badge{display:inline-flex;font-size:9px;letter-spacing:1.3px;padding:4px 8px;line-height:1.5;border:1px solid #d5dfd6;border-radius:4px;background:#eef3ed;color:#4c6655;font-weight:700}
 .lab-card h3{margin:12px 0 8px;font-size:25px}
 .lab-card p{font-size:13px;color:var(--muted);margin:0}
-.tags{display:flex;gap:15px;flex-wrap:wrap;margin-top:16px;font-size:10px;color:#627a78}
-.tags span:before{content:'·';margin-right:7px}
-.team-section{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding-block:65px}
 .muted{color:var(--muted);font-size:14px}
-.team-roles{display:grid;gap:25px}
-.team-roles>div{display:flex;align-items:center;gap:18px}
-.team-roles h3{font-size:14px;letter-spacing:0;margin-bottom:5px}
-.team-roles p{font-size:12px;margin:0;color:var(--muted)}
-.role-icon{width:44px;height:44px;background:#e9eee7;border-radius:50%;display:grid;place-items:center;font-size:24px;flex:none;color:var(--green)}
 .site-footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-block:24px;font-size:11px;color:var(--muted)}
 .footer-divider{margin-inline:9px}
 .site-footer a:hover{text-decoration:underline}
@@ -111,12 +124,9 @@ h3{font-size:22px;letter-spacing:-.5px;margin:0 0 10px}
   .hero h1{font-size:52px}
   .hero-description{font-size:14px}
   .actions{gap:17px}
-  .hero-meta{gap:13px;font-size:8px}
-  .instrument-bottom{font-size:8px;padding:14px}
   .lab-card{gap:23px;padding:26px}
   .lab-number{width:90px;padding-right:20px}
   .lab-card h3{font-size:21px}
-  .section-note{display:none}
 }
 
 @media(max-width:720px){
@@ -130,12 +140,7 @@ h3{font-size:22px;letter-spacing:-.5px;margin:0 0 10px}
   .eyebrow{font-size:8px;letter-spacing:1.5px}
   .hero h1{font-size:51px;letter-spacing:-2px}
   .hero-description{max-width:440px;font-size:15px}
-  .hero-meta{margin-top:30px;gap:20px}
   .instrument{max-width:520px;transform:rotate(0)}
-  .instrument-bottom{font-size:10px}
-  .principle-grid{grid-template-columns:1fr;gap:22px;padding-block:28px}
-  .principle-grid>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:22px}
-  .principle-grid h2{font-size:20px}
   .notebook{padding-top:40px}
   h2{font-size:25px}
   .lab-card{flex-wrap:wrap;padding:23px;gap:20px}
@@ -143,8 +148,6 @@ h3{font-size:22px;letter-spacing:-.5px;margin:0 0 10px}
   .lab-card-copy{min-width:150px}
   .lab-card h3{font-size:20px}
   .report-download{width:100%}
-  .team-section{grid-template-columns:1fr;gap:25px;padding-block:40px}
-  .team-section h2{font-size:25px}
   .site-footer{font-size:10px;flex-direction:column;gap:8px}
 }
 
@@ -203,7 +206,7 @@ h3{font-size:22px;letter-spacing:-.5px;margin:0 0 10px}
 
     <div class="instrument"
          role="img"
-         aria-label="Illustrative two-tone spectrum, showing fundamental tones, third-order products and a noise floor. Not measured data.">
+         aria-label="Illustrative two-tone spectrum. Not measured data.">
 
       <div class="instrument-top">
         <span><i></i> TWO-TONE SPECTRUM</span>
@@ -261,66 +264,92 @@ h3{font-size:22px;letter-spacing:-.5px;margin:0 0 10px}
   </div>
 
 
-  <!-- Lab 01 — Spectrum Monitoring -->
-  <article class="lab-card" style="margin-bottom:18px;">
+  <!-- Lab 01 -->
+  <div class="lab-group">
 
-    <div class="lab-number">01<span>EXPERIMENT</span></div>
+    <article class="lab-card">
 
-    <div class="lab-card-copy">
-      <span class="badge">REPORT</span>
-      <h3>Spectrum Monitoring</h3>
-      <p>SDR Lab 01 — Spectrum Monitoring</p>
-    </div>
+      <div class="lab-number">01<span>EXPERIMENT</span></div>
 
-    <div class="report-download">
-      <a class="button outline"
-         href="lab01-report.pdf"
-         download="lab01-report.pdf">
-        Download PDF ↓
-      </a>
-    </div>
+      <div class="lab-card-copy">
+        <span class="badge">REPORT</span>
+        <h3>Spectrum Monitoring</h3>
+        <p>SDR Lab 01 — Spectrum Monitoring</p>
+      </div>
 
-  </article>
+      <div class="report-download">
+        <a class="button outline"
+           href="lab01-report.pdf"
+           download="lab01-report.pdf">
+          Download PDF ↓
+        </a>
+      </div>
+
+    </article>
+
+  </div>
 
 
-  <!-- Lab 02 — Pre-Lab -->
-  <article class="lab-card">
+  <!-- Lab 02 — Pre-lab and Report -->
+  <div class="lab-group lab-pair">
 
-    <div class="lab-number">02<span>EXPERIMENT</span></div>
+    <article class="lab-card">
 
-    <div class="lab-card-copy">
-      <span class="badge" id="report-badge">PRE-LAB</span>
-      <h3>Noise Figure &amp; RF Parameters</h3>
-      <p>Noise, distortion, and receiver performance.</p>
-    </div>
+      <div class="lab-number">02<span>EXPERIMENT</span></div>
 
-    <div class="report-download">
+      <div class="lab-card-copy">
+        <span class="badge" id="report-badge">PRE-LAB</span>
+        <h3>Noise Figure &amp; RF Parameters</h3>
+        <p>Noise, distortion, and receiver performance.</p>
+      </div>
 
-      <a class="button outline"
-         href="lab02/prelab.html"
-         id="pdf-view"
-         role="link"
-         aria-disabled="true"
-         aria-describedby="pdf-status"
-         target="_blank"
-         rel="noopener noreferrer">
-        View report <span aria-hidden="true">↗</span>
-      </a>
+      <div class="report-download">
 
-      <a class="download-link"
-         id="pdf-download"
-         download="lab02-prelab.pdf"
-         hidden>
-        Download PDF ↓
-      </a>
+        <a class="button outline"
+           href="lab02/prelab.html"
+           id="pdf-view"
+           role="link"
+           aria-disabled="true"
+           aria-describedby="pdf-status"
+           target="_blank" rel="noopener noreferrer">
+          View report <span aria-hidden="true">↗</span>
+        </a>
 
-      <p class="pdf-status" id="pdf-status" role="status">
-        Coming soon.
-      </p>
+        <a class="download-link"
+           id="pdf-download"
+           download="lab02-prelab.pdf" hidden>
+          Download PDF ↓
+        </a>
 
-    </div>
+        <p class="pdf-status" id="pdf-status" role="status">
+          Coming soon.
+        </p>
 
-  </article>
+      </div>
+
+    </article>
+
+    <article class="lab-card">
+
+      <div class="lab-number">02<span>EXPERIMENT</span></div>
+
+      <div class="lab-card-copy">
+        <span class="badge">REPORT</span>
+        <h3>Noise Figure &amp; RF Parameters</h3>
+        <p>SDR Lab 02 — Final Report</p>
+      </div>
+
+      <div class="report-download">
+        <a class="button outline"
+           href="lab02/SDR_reportlab2.pdf"
+           download="SDR_reportlab2.pdf">
+          Download PDF ↓
+        </a>
+      </div>
+
+    </article>
+
+  </div>
 
   <noscript>
     <p class="muted">
@@ -329,191 +358,188 @@ h3{font-size:22px;letter-spacing:-.5px;margin:0 0 10px}
   </noscript>
 
 
-  <!-- Lab 02 — Final Report -->
-  <article class="lab-card" style="margin-bottom:18px;">
+  <!-- Lab 03 — Part 1: Pre-lab and Report -->
+  <div class="lab-group lab-pair">
 
-    <div class="lab-number">02<span>EXPERIMENT</span></div>
+    <article class="lab-card">
 
-    <div class="lab-card-copy">
-      <span class="badge">REPORT</span>
-      <h3>Noise Figure &amp; RF Parameters</h3>
-      <p>SDR Lab 02 — Final Report</p>
-    </div>
+      <div class="lab-number">03<span>EXPERIMENT</span></div>
 
-    <div class="report-download">
-      <a class="button outline"
-         href="lab02/SDR_reportlab2.pdf"
-         download="SDR_reportlab2.pdf">
-        Download PDF ↓
-      </a>
-    </div>
+      <div class="lab-card-copy">
+        <span class="badge">PRE-LAB · PART 1</span>
+        <h3>FM Radio, Stereo &amp; RDS</h3>
+        <p>Coherent and non-coherent FM demodulation.</p>
+      </div>
 
-  </article>
+      <div class="report-download">
 
+        <a class="button outline"
+           href="lab03/prelab-part1.html"
+           target="_blank" rel="noopener noreferrer">
+          View report <span aria-hidden="true">↗</span>
+        </a>
 
-  <!-- Lab 03 — Pre-Lab — Part 1 -->
-  <article class="lab-card" style="margin-top:18px;">
+        <a class="download-link"
+           href="lab03/prelab-part1.pdf" download>
+          Download PDF ↓
+        </a>
 
-    <div class="lab-number">03<span>EXPERIMENT</span></div>
+      </div>
 
-    <div class="lab-card-copy">
-      <span class="badge">PRE-LAB · PART 1</span>
-      <h3>FM Radio, Stereo &amp; RDS</h3>
-      <p>Coherent and non-coherent FM demodulation.</p>
-    </div>
+    </article>
 
-    <div class="report-download">
-      <a class="button outline"
-         href="lab03/prelab-part1.html"
-         target="_blank" rel="noopener noreferrer">
-        View report <span aria-hidden="true">↗</span>
-      </a>
+    <article class="lab-card">
 
-      <a class="download-link"
-         href="lab03/prelab-part1.pdf" download>
-        Download PDF ↓
-      </a>
-    </div>
+      <div class="lab-number">03<span>EXPERIMENT</span></div>
 
-  </article>
+      <div class="lab-card-copy">
+        <span class="badge">REPORT · PART 1</span>
+        <h3>FM Radio, Stereo &amp; RDS</h3>
+        <p>Coherent and non-coherent FM demodulation.</p>
+      </div>
 
+      <div class="report-download">
+        <a class="button outline"
+           href="lab03/report-part1.pdf"
+           download="report-part1.pdf">
+          Download PDF ↓
+        </a>
+      </div>
 
-  <!-- Lab 03 — Pre-Lab — Part 2 -->
-  <article class="lab-card" style="margin-top:18px;">
+    </article>
 
-    <div class="lab-number">03<span>EXPERIMENT</span></div>
-
-    <div class="lab-card-copy">
-      <span class="badge">PRE-LAB · PART 2</span>
-      <h3>FM Radio, Stereo &amp; RDS</h3>
-      <p>Stereo decoding, pilot recovery, and RDS reception.</p>
-    </div>
-
-    <div class="report-download">
-      <a class="button outline"
-         href="lab03/prelab-part2.html"
-         target="_blank" rel="noopener noreferrer">
-        View report <span aria-hidden="true">↗</span>
-      </a>
-
-      <a class="download-link"
-         href="lab03/prelab-part2.pdf" download>
-        Download PDF ↓
-      </a>
-    </div>
-
-  </article>
+  </div>
 
 
-  <!-- Lab 03 — Final Report — Part 1 -->
-  <article class="lab-card" style="margin-top:18px;">
+  <!-- Lab 03 — Part 2: Pre-lab and Report -->
+  <div class="lab-group lab-pair">
 
-    <div class="lab-number">03<span>EXPERIMENT</span></div>
+    <article class="lab-card">
 
-    <div class="lab-card-copy">
-      <span class="badge">REPORT · PART 1</span>
-      <h3>FM Radio, Stereo &amp; RDS</h3>
-      <p>Coherent and non-coherent FM demodulation.</p>
-    </div>
+      <div class="lab-number">03<span>EXPERIMENT</span></div>
 
-    <div class="report-download">
-      <a class="button outline"
-         href="lab03/report-part1.pdf"
-         download="report-part1.pdf">
-        Download PDF ↓
-      </a>
-    </div>
+      <div class="lab-card-copy">
+        <span class="badge">PRE-LAB · PART 2</span>
+        <h3>FM Radio, Stereo &amp; RDS</h3>
+        <p>Stereo decoding, pilot recovery, and RDS reception.</p>
+      </div>
 
-  </article>
+      <div class="report-download">
 
+        <a class="button outline"
+           href="lab03/prelab-part2.html"
+           target="_blank" rel="noopener noreferrer">
+          View report <span aria-hidden="true">↗</span>
+        </a>
 
-  <!-- Lab 03 — Final Report — Part 2 -->
-  <article class="lab-card" style="margin-top:18px;">
+        <a class="download-link"
+           href="lab03/prelab-part2.pdf" download>
+          Download PDF ↓
+        </a>
 
-    <div class="lab-number">03<span>EXPERIMENT</span></div>
+      </div>
 
-    <div class="lab-card-copy">
-      <span class="badge">REPORT · PART 2</span>
-      <h3>FM Radio, Stereo &amp; RDS</h3>
-      <p>Stereo decoding, pilot recovery, and RDS reception.</p>
-    </div>
+    </article>
 
-    <div class="report-download">
-      <a class="button outline"
-         href="lab03/report-part2.pdf"
-         download="report-part2.pdf">
-        Download PDF ↓
-      </a>
-    </div>
+    <article class="lab-card">
 
-  </article>
+      <div class="lab-number">03<span>EXPERIMENT</span></div>
 
+      <div class="lab-card-copy">
+        <span class="badge">REPORT · PART 2</span>
+        <h3>FM Radio, Stereo &amp; RDS</h3>
+        <p>Stereo decoding, pilot recovery, and RDS reception.</p>
+      </div>
 
-  <!-- Lab 04 — Pulse Shaping and Matched Filter -->
-  <article class="lab-card" style="margin-top:18px;">
+      <div class="report-download">
+        <a class="button outline"
+           href="lab03/report-part2.pdf"
+           download="report-part2.pdf">
+          Download PDF ↓
+        </a>
+      </div>
 
-    <div class="lab-number">04<span>EXPERIMENT</span></div>
+    </article>
 
-    <div class="lab-card-copy">
-      <span class="badge">PRE-LAB</span>
-      <h3>Pulse Shaping &amp; Matched Filter</h3>
-      <p>Raised cosine filtering, ISI, and eye diagrams.</p>
-    </div>
-
-    <div class="report-download">
-      <a class="button outline"
-         href="lab04/prelab.html"
-         target="_blank" rel="noopener noreferrer">
-        View report <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-
-  </article>
+  </div>
 
 
-  <!-- Lab 05 — ASK, BPSK and QPSK Links -->
-  <article class="lab-card" style="margin-top:18px;">
+  <!-- Lab 04 -->
+  <div class="lab-group">
 
-    <div class="lab-number">05<span>EXPERIMENT</span></div>
+    <article class="lab-card">
 
-    <div class="lab-card-copy">
-      <span class="badge">PRE-LAB</span>
-      <h3>ASK, BPSK &amp; QPSK Links</h3>
-      <p>Digital modulation, constellation diagrams, and bit error rate analysis.</p>
-    </div>
+      <div class="lab-number">04<span>EXPERIMENT</span></div>
 
-    <div class="report-download">
-      <a class="button outline"
-         href="lab05/prelab.html"
-         target="_blank" rel="noopener noreferrer">
-        View report <span aria-hidden="true">↗</span>
-      </a>
-    </div>
+      <div class="lab-card-copy">
+        <span class="badge">PRE-LAB</span>
+        <h3>Pulse Shaping &amp; Matched Filter</h3>
+        <p>Raised cosine filtering, ISI, and eye diagrams.</p>
+      </div>
 
-  </article>
+      <div class="report-download">
+        <a class="button outline"
+           href="lab04/prelab.html"
+           target="_blank" rel="noopener noreferrer">
+          View report <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </article>
+
+  </div>
 
 
-  <!-- Lab 06 — PCM and PWM -->
-  <article class="lab-card" style="margin-top:18px;">
+  <!-- Lab 05 -->
+  <div class="lab-group">
 
-    <div class="lab-number">06<span>EXPERIMENT</span></div>
+    <article class="lab-card">
 
-    <div class="lab-card-copy">
-      <span class="badge">PRE-LAB</span>
-      <h3>PCM &amp; PWM</h3>
-      <p>Pulse code modulation, quantization, companding, and pulse-width modulation.</p>
-    </div>
+      <div class="lab-number">05<span>EXPERIMENT</span></div>
 
-    <div class="report-download">
-      <a class="button outline"
-         href="lab06/prelab.html"
-         target="_blank" rel="noopener noreferrer">
-        View report <span aria-hidden="true">↗</span>
-      </a>
-    </div>
+      <div class="lab-card-copy">
+        <span class="badge">PRE-LAB</span>
+        <h3>ASK, BPSK &amp; QPSK Links</h3>
+        <p>Digital modulation, constellation diagrams, and bit error rate analysis.</p>
+      </div>
 
-  </article>
+      <div class="report-download">
+        <a class="button outline"
+           href="lab05/prelab.html"
+           target="_blank" rel="noopener noreferrer">
+          View report <span aria-hidden="true">↗</span>
+        </a>
+      </div>
 
+    </article>
+
+  </div>
+
+
+  <!-- Lab 06 -->
+  <div class="lab-group">
+
+    <article class="lab-card">
+
+      <div class="lab-number">06<span>EXPERIMENT</span></div>
+
+      <div class="lab-card-copy">
+        <span class="badge">PRE-LAB</span>
+        <h3>PCM &amp; PWM</h3>
+        <p>Pulse code modulation, quantization, companding, and pulse-width modulation.</p>
+      </div>
+
+      <div class="report-download">
+        <a class="button outline"
+           href="lab06/prelab.html"
+           target="_blank" rel="noopener noreferrer">
+          View report <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </article>
+
+  </div>
 
 </section>
 
